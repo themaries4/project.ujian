@@ -1,5 +1,5 @@
 // ===== 1. KONFIGURASI (WAJIB DIISI) =====
-const LOGO_URL = "assets/logo.png";
+const LOGO_URL = "assets/logo.jpeg";
 const SUPABASE_URL = "https://nqvhxgourslvraudavvd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_zTjCtmbQby70LeGbJhj2fg_KcQ24wLE";
 
