@@ -3,11 +3,13 @@ const LOGO_URL = "assets/logo.png";
 const SUPABASE_URL = "https://nqvhxgourslvraudavvd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_zTjCtmbQby70LeGbJhj2fg_KcQ24wLE";
 
-// Pakai nama "sb", bukan "supabase", supaya tidak bentrok dengan library global
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 // ===== 2. RENDER MODUL =====
 function renderModul(level = "all") {
+  if (typeof MODULES === "undefined") {
+    console.error("modules.js belum termuat. Cek urutan script di index.html.");
+    return;
+  }
+
   const list = level === "all" ? MODULES : MODULES.filter(m => m.level === level);
 
   document.getElementById("modul").innerHTML = list.map(m => `
@@ -37,22 +39,39 @@ const logo = document.getElementById("logo");
 logo.src = LOGO_URL;
 logo.onerror = () => { logo.style.display = "none"; };
 
-// ===== 5. KOTAK SARAN (SUPABASE) =====
+// ===== 5. INIT (kartu langsung tampil) =====
+document.getElementById("tahun").textContent = new Date().getFullYear();
+renderModul();
+
+// ===== 6. KOTAK SARAN (SUPABASE) =====
 const form = document.getElementById("form-saran");
-const status = document.getElementById("status");
+const statusEl = document.getElementById("status");
+
+let sb = null;
+try {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} catch (err) {
+  console.error("Supabase gagal dimuat:", err);
+}
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  // Honeypot: kalau terisi, berarti bot. Diabaikan diam-diam.
+  if (!sb) {
+    statusEl.textContent = "Kotak saran belum siap. Coba refresh halaman.";
+    statusEl.className = "error";
+    return;
+  }
+
+  // Honeypot: kalau terisi, berarti bot
   if (document.getElementById("website").value) return;
 
   const nama = document.getElementById("nama").value.trim();
   const pesan = document.getElementById("pesan").value.trim();
 
   if (pesan.length < 5) {
-    status.textContent = "Saran minimal 5 karakter ya.";
-    status.className = "error";
+    statusEl.textContent = "Saran minimal 5 karakter ya.";
+    statusEl.className = "error";
     return;
   }
 
@@ -69,15 +88,11 @@ form.addEventListener("submit", async (e) => {
   btn.textContent = "Kirim Saran";
 
   if (error) {
-    status.textContent = "Gagal mengirim: " + error.message;
-    status.className = "error";
+    statusEl.textContent = "Gagal mengirim: " + error.message;
+    statusEl.className = "error";
   } else {
-    status.textContent = "Terima kasih! Saranmu sudah terkirim 💛";
-    status.className = "success";
+    statusEl.textContent = "Terima kasih! Saranmu sudah terkirim 💛";
+    statusEl.className = "success";
     form.reset();
   }
 });
-
-// ===== 6. INIT =====
-document.getElementById("tahun").textContent = new Date().getFullYear();
-renderModul();
