@@ -1,37 +1,63 @@
-<!-- Top Navigation / Header -->
-    <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            
-            <!-- Logo & Nama Sekolah -->
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
-                <!-- Ganti icon kotak dengan tag <img> untuk logo sekolah -->
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden shadow-md bg-white p-0.5">
-                    <img src="logo-sekolah.png" alt="Logo Yayasan" class="w-full h-full object-contain">
-                </div>
-                <div>
-                    <span class="text-lg font-bold bg-gradient-to-r from-indigo-600 to-violet-500 bg-clip-text text-transparent block leading-tight">TKJ Banjar Asri</span>
-                    <span class="text-[10px] text-slate-500 dark:text-slate-400 block">Portal Pembelajaran</span>
-                </div>
-            </div>
-            
-            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn text-indigo-600 dark:text-indigo-400">Dashboard</button>
-                <button onclick="switchTab('modules')" id="nav-modules" class="nav-btn text-slate-600 dark:text-slate-300 hover:text-indigo-600">Modul</button>
-                <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn text-slate-600 dark:text-slate-300 hover:text-indigo-600">Uji Kompetensi</button>
-            </nav>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Jaringan Komputer</title>
+  <meta name="description" content="Modul belajar jaringan komputer dari dasar hingga lanjut" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
-            <div class="flex items-center space-x-3">
-                <!-- Theme Toggle Button -->
-                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">
-                    <i id="theme-icon" class="fa-solid fa-moon"></i>
-                </button>
-                <!-- Supabase Config Trigger -->
-                <button onclick="openConfigModal()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition" title="Konfigurasi Supabase">
-                    <i class="fa-solid fa-database"></i>
-                </button>
-                <div id="auth-container">
-                    <button onclick="openAuthModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm shadow transition">Masuk</button>
-                </div>
-            </div>
-        </div>
-    </header>
+<header class="header">
+  <div class="brand">
+    <img id="logo" alt="Logo Sekolah" />
+    <div>
+      <h1>Belajar Jaringan Komputer</h1>
+      <p>Dari dasar sampai level lanjut</p>
+    </div>
+  </div>
+  <nav>
+    <a href="#modul">Modul</a>
+    <a href="#saran">Kotak Saran</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Yuk mulai belajar jaringan!</h2>
+  <p>Materi disusun bertahap, dari konsep dasar sampai topik lanjutan. Klik <b>"Baca materi lengkap"</b> di tiap kartu.</p>
+  <div class="tabs">
+    <button class="tab active" data-level="all">Semua</button>
+    <button class="tab" data-level="Dasar">Dasar</button>
+    <button class="tab" data-level="Menengah">Menengah</button>
+    <button class="tab" data-level="Lanjut">Lanjut</button>
+  </div>
+</section>
+
+<main>
+  <div class="grid" id="modul"></div>
+
+  <section class="saran-box" id="saran">
+    <h2>Kotak Saran</h2>
+    <p>Punya ide atau masukan buat website ini? Tulis di sini ya, saranmu sangat berarti.</p>
+    <form id="form-saran">
+      <input type="text" id="nama" placeholder="Nama (opsional)" maxlength="100" />
+      <textarea id="pesan" rows="5" placeholder="Tulis saranmu..." maxlength="1000" required></textarea>
+      <!-- Honeypot: tersembunyi, untuk menangkal bot -->
+      <input type="text" id="website" class="honeypot" tabindex="-1" autocomplete="off" />
+      <button type="submit" class="btn-kirim">Kirim Saran</button>
+      <p id="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="tahun"></span> · Dibuat oleh syifa geulis untuk pembelajar jaringan</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
