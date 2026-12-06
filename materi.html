@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi · Belajar Jaringan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <img id="logo" alt="Logo Sekolah" />
+    <div>
+      <h1 id="judul-header">Materi</h1>
+      <p>Belajar Jaringan Komputer</p>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">← Kembali ke daftar</a>
+  </nav>
+</header>
+
+<main class="materi-page" id="konten"></main>
+
+<footer>
+  <p>© <span id="tahun"></span> · Belajar Jaringan Komputer</p>
+</footer>
+
+<script src="modules.js"></script>
+<script>
+  // Ambil nomor materi dari alamat, contoh: materi.html?id=3
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  const m = MODULES[id];
+  const konten = document.getElementById("konten");
+
+  // Logo (sama seperti di halaman utama)
+  const logo = document.getElementById("logo");
+  logo.src = "assets/logo.png";
+  logo.onerror = () => { logo.style.display = "none"; };
+
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+
+  if (!m) {
+    document.title = "Materi tidak ditemukan";
+    document.getElementById("judul-header").textContent = "Materi tidak ditemukan";
+    konten.innerHTML = `
+      <h2>Materi tidak ditemukan</h2>
+      <p>Materi yang kamu cari tidak ada. Coba kembali ke daftar modul.</p>
+      <a class="btn-kirim" href="index.html">← Kembali ke daftar modul</a>
+    `;
+  } else {
+    document.title = `${m.judul} · Belajar Jaringan`;
+    document.getElementById("judul-header").textContent = m.judul;
+
+    konten.innerHTML = `
+      <span class="badge badge-${m.level.toLowerCase()}">${m.level}</span>
+      <h2 class="judul-materi">${m.judul}</h2>
+      <div class="ilustrasi">${m.ilustrasi}</div>
+      ${m.materi.map(p => `<p>${p}</p>`).join("")}
+      <h2>Poin penting</h2>
+      <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
+      <a class="btn-kirim" href="index.html">← Kembali ke daftar modul</a>
+    `;
+  }
+</script>
+
+</body>
+</html>
