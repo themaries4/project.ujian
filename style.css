@@ -203,3 +203,48 @@ footer {
   nav a { margin-left: 10px; }
   .brand h1 { font-size: 1.1rem; }
 }
+/* ===== TOMBOL BACA MATERI (berupa link) ===== */
+a.btn-materi {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-top: auto;
+  background: var(--coklat);
+  color: var(--krem);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: .2s;
+}
+a.btn-materi:hover { background: var(--coklat-tua); }
+
+/* ===== HALAMAN MATERI ===== */
+.materi-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+.materi-page .judul-materi {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--coklat-tua);
+  margin: 12px 0 20px;
+}
+.materi-page h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--coklat);
+  margin-top: 32px;
+}
+.materi-page p,
+.materi-page li {
+  font-size: 1.05rem;
+}
+.materi-page .ilustrasi {
+  max-width: 420px;
+  margin: 16px auto 24px;
+}
+a.btn-kirim {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 24px;
+}
