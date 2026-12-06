@@ -1,474 +1,348 @@
-let supabaseUrl = 'https://nqvhxgourslvraudavvd.supabase.co';   // Contoh: 'https://abcdefgh.supabase.co'
-let supabaseKey = 'sb_publishable_zTjCtmbQby70LeGbJhj2fg_KcQ24wLE';     // Contoh: 'eyJhbGciOiJIUzI1Ni...'
+// ===== 1. KONFIGURASI (WAJIB DIISI) =====
+const LOGO_URL = "https://i.ibb.co.com/B7Z7k7F/Whats-App-Image-2026-12-03-at-03-52-18.jpg";   // bisa diganti dengan link luar, misal https://website-sekolah.sch.id/logo.png
+const SUPABASE_URL = "https://nqvhxgourslvraudavvd.supabase.co";   // Project URL dari Supabase
+const SUPABASE_ANON_KEY = "sb_publishable_zTjCtmbQby70LeGbJhj2fg_KcQ24wLE"; // anon public key, JANGAN pakai service_role
 
-// --- Data Modul Pembelajaran Lengkap dengan Ilustrasi Diagram HTML ---
-const modulesData = [
-    {
-        id: "jaringan-dasar",
-        title: "Jaringan Dasar & Lapisan OSI",
-        category: "Dasar TKJ",
-        icon: "fa-network-wired",
-        color: "blue",
-        summary: "Memahami konsep dasar komunikasi data, protokol jaringan, dan 7 lapisan model OSI.",
-        illustration: `
-            <div class="bg-blue-50 dark:bg-blue-950/40 p-6 rounded-xl border border-blue-200 dark:border-blue-900 text-center space-y-4">
-                <h4 class="font-bold text-blue-800 dark:text-blue-300">Ilustrasi 7 Model OSI Layer</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-7 gap-2 text-xs">
-                    <div class="bg-blue-600 text-white p-2 rounded shadow">7. Application</div>
-                    <div class="bg-blue-500 text-white p-2 rounded shadow">6. Presentation</div>
-                    <div class="bg-blue-400 text-white p-2 rounded shadow">5. Session</div>
-                    <div class="bg-indigo-600 text-white p-2 rounded shadow">4. Transport</div>
-                    <div class="bg-indigo-500 text-white p-2 rounded shadow">3. Network</div>
-                    <div class="bg-purple-600 text-white p-2 rounded shadow">2. Data Link</div>
-                    <div class="bg-purple-500 text-white p-2 rounded shadow">1. Physical</div>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-400">Data dikirimkan dari Layer 7 turun ke Layer 1 melalui kabel/nirkabel, lalu diterima dan dibalikkan ke Layer 7 di komputer tujuan.</p>
-            </div>
-        `,
-        content: `
-            <h3>Pengantar Jaringan Komputer</h3>
-            <p>Jaringan komputer adalah sekelompok komputer yang saling terhubung satu sama lain menggunakan media komunikasi sehingga dapat berbagi data, informasi, dan sumber daya.</p>
-            
-            <h3 class="mt-4">Model Referensi OSI (Open Systems Interconnection)</h3>
-            <p>Model OSI membagi arsitektur komunikasi jaringan ke dalam 7 lapisan (layer). Setiap layer memiliki tugas spesifik mulai dari interaksi aplikasi hingga transmisi sinyal fisik.</p>
-            <ul>
-                <li><strong>Application Layer:</strong> Antarmuka aplikasi dengan jaringan (contoh: HTTP, FTP, SMTP).</li>
-                <li><strong>Transport Layer:</strong> Mengatur aliran data dan keandalan pengiriman (TCP / UDP).</li>
-                <li><strong>Network Layer:</strong> Menentukan jalur pengiriman paket data (IP Address, Router).</li>
-                <li><strong>Physical Layer:</strong> Media transmisi fisik seperti kabel UTP dan gelombang radio.</li>
-            </ul>
-        `
-    },
-    {
-        id: "perangkat-jaringan",
-        title: "Perangkat Jaringan & Pengkabelan",
-        category: "Hardware",
-        icon: "fa-server",
-        color: "emerald",
-        summary: "Mengenal fungsi Switch, Router, Access Point, serta pengkabelan Straight dan Cross-Over.",
-        illustration: `
-            <div class="bg-emerald-50 dark:bg-emerald-950/40 p-6 rounded-xl border border-emerald-200 dark:border-emerald-900 text-center space-y-4">
-                <h4 class="font-bold text-emerald-800 dark:text-emerald-300">Topologi Skema Perangkat Jaringan</h4>
-                <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
-                    <span class="px-3 py-2 bg-emerald-600 text-white rounded-lg shadow">Internet (ISP)</span>
-                    <i class="fa-solid fa-arrow-right text-emerald-600"></i>
-                    <span class="px-3 py-2 bg-emerald-500 text-white rounded-lg shadow">Router (Gateway)</span>
-                    <i class="fa-solid fa-arrow-right text-emerald-600"></i>
-                    <span class="px-3 py-2 bg-emerald-500 text-white rounded-lg shadow">Switch (Hub)</span>
-                    <i class="fa-solid fa-arrow-right text-emerald-600"></i>
-                    <span class="px-3 py-2 bg-teal-600 text-white rounded-lg shadow">PC / Klien</span>
-                </div>
-            </div>
-        `,
-        content: `
-            <h3>Perangkat Keras Jaringan</h3>
-            <p>Untuk membangun jaringan yang handal, dibutuhkan perangkat keras yang sesuai dengan kebutuhan topologi:</p>
-            <ul>
-                <li><strong>Router:</strong> Menghubungkan dua atau lebih jaringan berbeda dan mengatur lalu lintas paket data (routing).</li>
-                <li><strong>Switch:</strong> Menghubungkan beberapa perangkat dalam satu LAN (Local Area Network) berdasarkan alamat MAC.</li>
-                <li><strong>Kabel UTP (Unshielded Twisted Pair):</strong> Menggunakan konektor RJ-45 dengan standar pengkabelan Straight (antar perangkat berbeda) dan Cross-over (antar perangkat sejenis).</li>
-            </ul>
-        `
-    },
-    {
-        id: "administrasi-server",
-        title: "Administrasi Server & Layanan Jaringan",
-        category: "Server Linux",
-        icon: "fa-terminal",
-        color: "purple",
-        summary: "Konfigurasi sistem operasi server Debian, layanan DHCP Server, DNS, dan Web Server.",
-        illustration: `
-            <div class="bg-purple-50 dark:bg-purple-950/40 p-6 rounded-xl border border-purple-200 dark:border-purple-900 text-center space-y-4">
-                <h4 class="font-bold text-purple-800 dark:text-purple-300">Arsitektur Client - Server</h4>
-                <div class="flex items-center justify-around text-xs font-semibold">
-                    <div class="p-3 bg-purple-600 text-white rounded-xl shadow">Client (Browser)</div>
-                    <div class="text-center text-purple-600">
-                        <i class="fa-solid fa-right-left text-lg"></i>
-                        <p>Request & Response</p>
-                    </div>
-                    <div class="p-3 bg-purple-700 text-white rounded-xl shadow">Debian Server (Apache/DNS/DHCP)</div>
-                </div>
-            </div>
-        `,
-        content: `
-            <h3>Administrasi Server Debian</h3>
-            <p>Sistem operasi jaringan berbasis teks (CLI) seperti Debian sering digunakan karena kestabilannya sebagai server.</p>
-            <ul>
-                <li><strong>DHCP Server (ISC-DHCP-Server):</strong> Memberikan alamat IP secara otomatis kepada klien yang terhubung ke jaringan.</li>
-                <li><strong>DNS Server (BIND9):</strong> Menerjemahkan alamat IP numerik menjadi nama domain yang mudah diingat (contoh: smk-tkj.sch.id).</li>
-                <li><strong>Web Server (Apache2 / Nginx):</strong> Menyajikan halaman web atau aplikasi kepada pengguna melalui protokol HTTP/HTTPS.</li>
-            </ul>
-        `
-    },
-    {
-        id: "troubleshooting",
-        title: "Troubleshooting & Keamanan Jaringan",
-        category: "Maintenance",
-        icon: "fa-shield-halved",
-        color: "amber",
-        summary: "Teknik mendiagnosis gangguan koneksi, perintah ping, traceroute, dan dasar firewall.",
-        illustration: `
-            <div class="bg-amber-50 dark:bg-amber-950/40 p-6 rounded-xl border border-amber-200 dark:border-amber-900 text-center space-y-4">
-                <h4 class="font-bold text-amber-800 dark:text-amber-300">Alur Diagnostik Gangguan Jaringan</h4>
-                <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
-                    <span class="px-3 py-2 bg-amber-600 text-white rounded shadow">1. Cek Fisik Kabel</span>
-                    <i class="fa-solid fa-arrow-right text-amber-600"></i>
-                    <span class="px-3 py-2 bg-amber-500 text-white rounded shadow">2. Cek IP Config</span>
-                    <i class="fa-solid fa-arrow-right text-amber-600"></i>
-                    <span class="px-3 py-2 bg-amber-600 text-white rounded shadow">3. Perintah Ping Gateway</span>
-                    <i class="fa-solid fa-arrow-right text-amber-600"></i>
-                    <span class="px-3 py-2 bg-yellow-600 text-white rounded shadow">4. Traceroute</span>
-                </div>
-            </div>
-        `,
-        content: `
-            <h3>Langkah Troubleshooting Jaringan</h3>
-            <p>Ketika terjadi gangguan koneksi internet atau antar komputer, lakukan langkah pemeriksaan sistematis:</p>
-            <ul>
-                <li><strong>Periksa Fisik & Indikator LED:</strong> Pastikan kabel LAN terpasang kencang dan lampu indikator pada switch/NIC menyala.</li>
-                <li><strong>Perintah Ping:</strong> Menguji konektivitas antar host menggunakan ICMP (contoh: <code>ping 8.8.8.8</code>).</li>
-                <li><strong>Traceroute (tracert):</strong> Melacak jalur hop atau rute yang dilewati paket data menuju tujuan.</li>
-                <li><strong>Firewall & Konfigurasi IP:</strong> Memastikan subnet mask, gateway, dan aturan keamanan firewall tidak memblokir akses.</li>
-            </ul>
-        `
-    }
+// Pakai nama "sb", bukan "supabase", supaya tidak bentrok dengan library global
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ===== 2. DATA MODUL =====
+const MODULES = [
+  {
+    level: "Dasar",
+    judul: "Apa itu Jaringan Komputer?",
+    ringkas: "Kumpulan perangkat yang saling terhubung supaya bisa bertukar data dan berbagi sumber daya.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <circle cx="160" cy="90" r="84" fill="#D7CCC8"/>
+        <circle cx="160" cy="90" r="56" fill="#A1887F"/>
+        <circle cx="160" cy="90" r="28" fill="#6D4C41"/>
+        <text x="160" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#3E2723">WAN</text>
+        <text x="160" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#3E2723">MAN</text>
+        <text x="160" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#FBF5EE">LAN</text>
+      </svg>`,
+    materi: [
+      "Jaringan komputer terbentuk ketika dua atau lebih perangkat (komputer, printer, smartphone, server) dihubungkan sehingga bisa saling berkomunikasi. Contoh paling sederhana: dua laptop yang saling kirim file lewat kabel LAN.",
+      "Berdasarkan jangkauannya, jaringan dibagi menjadi tiga jenis utama: <b>LAN</b> (Local Area Network) untuk area kecil seperti rumah, sekolah, atau satu gedung; <b>MAN</b> (Metropolitan Area Network) untuk skala satu kota; dan <b>WAN</b> (Wide Area Network) untuk skala antarkota hingga antarnegara. Internet sendiri adalah contoh WAN terbesar."
+    ],
+    poin: [
+      "Tujuan utama jaringan: berbagi data, sumber daya, dan komunikasi.",
+      "LAN itu kecil dan cepat, WAN itu luas dan biasanya lebih lambat.",
+      "Internet adalah jaringan dari jaringan (network of networks)."
+    ]
+  },
+  {
+    level: "Dasar",
+    judul: "Topologi Jaringan",
+    ringkas: "Topologi adalah pola susunan perangkat dalam jaringan. Pilihannya memengaruhi biaya, kecepatan, dan keandalan.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <g stroke="#6D4C41" stroke-width="2.5">
+          <line x1="160" y1="90" x2="70" y2="35"/>
+          <line x1="160" y1="90" x2="250" y2="35"/>
+          <line x1="160" y1="90" x2="70" y2="145"/>
+          <line x1="160" y1="90" x2="250" y2="145"/>
+        </g>
+        <rect x="128" y="70" width="64" height="40" rx="8" fill="#3E2723"/>
+        <text x="160" y="95" text-anchor="middle" font-size="12" fill="#FBF5EE">Switch</text>
+        <g fill="#C49A6C" stroke="#3E2723" stroke-width="1.5">
+          <rect x="45" y="18" width="50" height="34" rx="6"/>
+          <rect x="225" y="18" width="50" height="34" rx="6"/>
+          <rect x="45" y="128" width="50" height="34" rx="6"/>
+          <rect x="225" y="128" width="50" height="34" rx="6"/>
+        </g>
+        <g font-size="12" text-anchor="middle" fill="#3E2723">
+          <text x="70" y="40">PC 1</text>
+          <text x="250" y="40">PC 2</text>
+          <text x="70" y="150">PC 3</text>
+          <text x="250" y="150">Printer</text>
+        </g>
+      </svg>`,
+    materi: [
+      "Topologi menentukan bagaimana perangkat dihubungkan satu sama lain. Ada empat topologi dasar yang wajib kamu kenal.",
+      "<b>Bus</b>: semua perangkat terhubung ke satu kabel utama. Murah, tetapi kalau kabel utamanya putus, seluruh jaringan ikut mati.<br><b>Star</b>: semua perangkat terhubung ke satu pusat (switch atau hub). Ini topologi paling umum di rumah dan kantor.<br><b>Ring</b>: perangkat tersambung melingkar dan data berjalan searah.<br><b>Mesh</b>: setiap perangkat terhubung ke banyak perangkat lain. Sangat andal, tetapi mahal, sehingga dipakai di jaringan inti."
+    ],
+    poin: [
+      "Topologi star paling populer karena mudah dikelola dan dikembangkan.",
+      "Mesh paling tahan gangguan, karena selalu ada jalur alternatif.",
+      "Titik pusat yang rusak dalam topologi star disebut single point of failure."
+    ]
+  },
+  {
+    level: "Dasar",
+    judul: "Model OSI (7 Layer)",
+    ringkas: "Kerangka 7 lapisan yang membagi proses komunikasi jaringan menjadi tahap-tahap yang lebih mudah dipahami.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif" font-size="12" font-weight="700" text-anchor="middle">
+        <rect x="30" y="6" width="260" height="22" rx="4" fill="#3E2723"/>
+        <text x="160" y="21" fill="#FBF5EE">7 · Application</text>
+        <rect x="30" y="32" width="260" height="22" rx="4" fill="#4E342E"/>
+        <text x="160" y="47" fill="#FBF5EE">6 · Presentation</text>
+        <rect x="30" y="58" width="260" height="22" rx="4" fill="#5D4037"/>
+        <text x="160" y="73" fill="#FBF5EE">5 · Session</text>
+        <rect x="30" y="84" width="260" height="22" rx="4" fill="#6D4C41"/>
+        <text x="160" y="99" fill="#FBF5EE">4 · Transport</text>
+        <rect x="30" y="110" width="260" height="22" rx="4" fill="#795548"/>
+        <text x="160" y="125" fill="#FBF5EE">3 · Network</text>
+        <rect x="30" y="136" width="260" height="22" rx="4" fill="#8D6E63"/>
+        <text x="160" y="151" fill="#FBF5EE">2 · Data Link</text>
+        <rect x="30" y="162" width="260" height="22" rx="4" fill="#A1887F"/>
+        <text x="160" y="177" fill="#FBF5EE">1 · Physical</text>
+      </svg>`,
+    materi: [
+      "Model OSI (Open Systems Interconnection) membagi komunikasi jaringan menjadi 7 lapisan. Setiap lapisan punya tugas sendiri dan hanya berbicara dengan lapisan di atas atau di bawahnya. Model ini sangat membantu saat troubleshooting, karena kamu bisa mencari masalah layer demi layer.",
+      "Untuk mengingat urutannya dari layer 7 ke layer 1, gunakan kalimat: <b>All People Seem To Need Data Processing</b>."
+    ],
+    poin: [
+      "Layer 7 Application: aplikasi yang dipakai pengguna (HTTP, SMTP, DNS).",
+      "Layer 6 Presentation: format dan enkripsi data (JPEG, SSL/TLS).",
+      "Layer 5 Session: membuka, menjaga, dan menutup sesi komunikasi.",
+      "Layer 4 Transport: pengiriman data lewat port (TCP dan UDP).",
+      "Layer 3 Network: pengalamatan dan routing (IP).",
+      "Layer 2 Data Link: pengiriman dalam satu jaringan lokal (MAC, switch).",
+      "Layer 1 Physical: sinyal dan media (kabel, fiber, Wi-Fi)."
+    ]
+  },
+  {
+    level: "Menengah",
+    judul: "Perangkat Jaringan",
+    ringkas: "Mengenal switch, router, access point, dan perangkat lain yang membuat jaringan berjalan.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <g stroke="#3E2723" stroke-width="2">
+          <line x1="72" y1="85" x2="88" y2="85"/>
+          <line x1="152" y1="85" x2="168" y2="85"/>
+          <line x1="232" y1="85" x2="248" y2="85"/>
+        </g>
+        <rect x="8" y="60" width="64" height="50" rx="8" fill="#6D4C41"/>
+        <rect x="88" y="60" width="64" height="50" rx="8" fill="#6D4C41"/>
+        <rect x="168" y="60" width="64" height="50" rx="8" fill="#C49A6C"/>
+        <rect x="248" y="60" width="64" height="50" rx="8" fill="#3E2723"/>
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <text x="40" y="90" fill="#FBF5EE">PC</text>
+          <text x="120" y="90" fill="#FBF5EE">Switch</text>
+          <text x="200" y="90" fill="#3E2723">Router</text>
+          <text x="280" y="90" fill="#FBF5EE">Internet</text>
+        </g>
+        <g font-size="11" text-anchor="middle" fill="#3E2723">
+          <text x="40" y="130">Host</text>
+          <text x="120" y="130">L2 · MAC</text>
+          <text x="200" y="130">L3 · IP</text>
+          <text x="280" y="130">WAN</text>
+        </g>
+      </svg>`,
+    materi: [
+      "Perangkat jaringan punya fungsi berbeda-beda. <b>Hub</b> adalah perangkat lama yang meneruskan data ke semua port, sehingga boros dan sering terjadi tabrakan data. <b>Switch</b> belajar alamat MAC dan hanya meneruskan data ke port tujuan, sehingga jauh lebih efisien.",
+      "<b>Router</b> menghubungkan jaringan yang berbeda dan memilih jalur terbaik berdasarkan alamat IP. <b>Access Point</b> memancarkan sinyal Wi-Fi supaya perangkat nirkabel bisa tersambung. <b>Modem</b> mengubah sinyal dari penyedia internet (ISP) menjadi sinyal yang bisa dipakai perangkatmu."
+    ],
+    poin: [
+      "Hub itu Layer 1, switch itu Layer 2, router itu Layer 3.",
+      "Di rumah, satu perangkat sering menggabungkan router, switch, dan access point sekaligus.",
+      "Switch yang dikelola (managed switch) bisa diatur VLAN dan prioritas trafiknya."
+    ]
+  },
+  {
+    level: "Menengah",
+    judul: "Alamat IP & Subnetting",
+    ringkas: "Cara membaca alamat IPv4 dan memecah satu jaringan besar menjadi beberapa jaringan kecil.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <text x="160" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#3E2723">192.168.1.0/26</text>
+        <rect x="20" y="40" width="200" height="54" rx="8" fill="#6D4C41"/>
+        <rect x="224" y="40" width="76" height="54" rx="8" fill="#C49A6C"/>
+        <text x="120" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#FBF5EE">Network ID</text>
+        <text x="120" y="82" text-anchor="middle" font-size="12" fill="#FBF5EE">26 bit</text>
+        <text x="262" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#3E2723">Host</text>
+        <text x="262" y="82" text-anchor="middle" font-size="12" fill="#3E2723">6 bit</text>
+        <text x="160" y="124" text-anchor="middle" font-size="13" fill="#6D4C41">Mask 255.255.255.192 → 62 host</text>
+      </svg>`,
+    materi: [
+      "IPv4 adalah alamat 32-bit yang ditulis dalam 4 oktet desimal, misalnya 192.168.1.10. Setiap alamat terdiri dari <b>Network ID</b> (alamat jaringan) dan <b>Host ID</b> (nomor perangkat). Pembagian ini ditentukan oleh subnet mask atau prefix, seperti /24.",
+      "<b>Subnetting</b> adalah memecah satu jaringan besar menjadi jaringan kecil. Rumus jumlah host yang bisa dipakai adalah <b>2<sup>n</sup> − 2</b>, dengan n adalah jumlah bit host. Angka 2 dikurangi karena alamat pertama dipakai untuk jaringan dan alamat terakhir untuk broadcast.",
+      "Contoh: <b>192.168.1.0/26</b> punya 32 − 26 = 6 bit host, sehingga 2<sup>6</sup> − 2 = 62 host. Rentang host-nya 192.168.1.1 sampai 192.168.1.62, dan alamat broadcast-nya 192.168.1.63."
+    ],
+    poin: [
+      "/24 berarti 256 alamat dengan 254 host yang bisa dipakai.",
+      "Alamat private: 10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16.",
+      "127.0.0.1 adalah loopback, yaitu komputer untuk dirinya sendiri."
+    ]
+  },
+  {
+    level: "Menengah",
+    judul: "TCP, UDP & Three-Way Handshake",
+    ringkas: "Dua protokol transport utama dan bagaimana TCP membuka koneksi sebelum data dikirim.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <defs>
+          <marker id="panah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#3E2723"/>
+          </marker>
+        </defs>
+        <g stroke="#A1887F" stroke-width="2" stroke-dasharray="5 4">
+          <line x1="60" y1="30" x2="60" y2="180"/>
+          <line x1="260" y1="30" x2="260" y2="180"/>
+        </g>
+        <text x="60" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#3E2723">Client</text>
+        <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#3E2723">Server</text>
+        <g stroke="#3E2723" stroke-width="2.5" marker-end="url(#panah)">
+          <line x1="60" y1="55" x2="256" y2="55"/>
+          <line x1="264" y1="95" x2="64" y2="95"/>
+          <line x1="60" y1="135" x2="256" y2="135"/>
+        </g>
+        <g font-size="12" font-weight="700" text-anchor="middle" fill="#6D4C41">
+          <text x="160" y="48">SYN</text>
+          <text x="160" y="88">SYN-ACK</text>
+          <text x="160" y="128">ACK</text>
+        </g>
+      </svg>`,
+    materi: [
+      "<b>TCP</b> (Transmission Control Protocol) bersifat andal. Ada pengecekan, urutan data dijaga, dan paket yang hilang dikirim ulang. Cocok untuk web, email, dan transfer file.",
+      "<b>UDP</b> (User Datagram Protocol) lebih ringan dan cepat, tetapi tidak menjamin data sampai. Cocok untuk streaming video, game online, dan VoIP.",
+      "Sebelum mengirim data, TCP melakukan <b>three-way handshake</b>. Client mengirim SYN, server membalas dengan SYN-ACK, lalu client mengirim ACK. Setelah itu koneksi siap dipakai."
+    ],
+    poin: [
+      "TCP andal tetapi sedikit lebih lambat, UDP cepat tetapi tanpa jaminan.",
+      "Port 80 untuk HTTP, 443 untuk HTTPS, 53 untuk DNS, dan 22 untuk SSH.",
+      "Kalau port tidak terbuka, firewall biasanya memblokirnya."
+    ]
+  },
+  {
+    level: "Lanjut",
+    judul: "Routing Dinamis (OSPF & BGP)",
+    ringkas: "Bagaimana router saling bertukar informasi dan menentukan jalur terbaik secara otomatis.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <g stroke="#6D4C41" stroke-width="2.5">
+          <line x1="160" y1="35" x2="60" y2="150"/>
+          <line x1="160" y1="35" x2="260" y2="150"/>
+          <line x1="60" y1="150" x2="260" y2="150"/>
+        </g>
+        <g font-size="12" font-weight="700" fill="#3E2723">
+          <text x="98" y="88">10</text>
+          <text x="222" y="88">20</text>
+          <text x="160" y="172" text-anchor="middle">5</text>
+        </g>
+        <circle cx="160" cy="35" r="22" fill="#3E2723"/>
+        <text x="160" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF5EE">R1</text>
+        <circle cx="60" cy="150" r="22" fill="#C49A6C"/>
+        <text x="60" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#3E2723">R2</text>
+        <circle cx="260" cy="150" r="22" fill="#C49A6C"/>
+        <text x="260" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#3E2723">R3</text>
+      </svg>`,
+    materi: [
+      "Router menentukan jalur memakai tabel routing. Pada <b>routing statis</b>, admin menulis jalurnya secara manual. Pada <b>routing dinamis</b>, router saling bertukar informasi secara otomatis dan menyesuaikan diri ketika ada jalur yang putus.",
+      "<b>OSPF</b> (Open Shortest Path First) adalah protokol link-state. Setiap router mengetahui peta jaringan secara lengkap, lalu menghitung jalur terpendek dengan algoritma Dijkstra. OSPF umum dipakai di dalam satu organisasi.",
+      "<b>BGP</b> (Border Gateway Protocol) adalah protokol path-vector yang dipakai antarpenyedia layanan internet (Autonomous System). BGP-lah yang membuat jalur internet lintas dunia tetap berjalan."
+    ],
+    poin: [
+      "Angka di garis (10, 20, 5) menggambarkan cost, yaitu nilai biaya setiap jalur.",
+      "RIP adalah protokol distance-vector berbasis jumlah hop. Mudah, tetapi kurang efisien untuk jaringan besar.",
+      "Administrative distance menentukan rute mana yang diprioritaskan ketika ada beberapa sumber rute."
+    ]
+  },
+  {
+    level: "Lanjut",
+    judul: "Firewall, NAT, VLAN & VPN",
+    ringkas: "Lapisan keamanan dan pemisahan jaringan yang dipakai di level enterprise.",
+    ilustrasi: `
+      <svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="Lora, serif">
+        <ellipse cx="60" cy="85" rx="48" ry="32" fill="#D7CCC8"/>
+        <text x="60" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#3E2723">Internet</text>
+        <line x1="108" y1="85" x2="150" y2="85" stroke="#3E2723" stroke-width="3"/>
+        <line x1="170" y1="85" x2="220" y2="85" stroke="#3E2723" stroke-width="3"/>
+        <rect x="150" y="22" width="20" height="126" rx="4" fill="#3E2723"/>
+        <text x="160" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#3E2723">Firewall</text>
+        <rect x="220" y="40" width="84" height="90" rx="10" fill="#6D4C41"/>
+        <text x="262" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#FBF5EE">LAN</text>
+      </svg>`,
+    materi: [
+      "<b>Firewall</b> menyaring lalu lintas berdasarkan aturan. Prinsip dasarnya adalah <i>default deny</i>, yaitu blokir semua, lalu izinkan hanya yang dibutuhkan, misalnya port 80 dan 443.",
+      "<b>NAT</b> (Network Address Translation) memungkinkan banyak perangkat dengan IP private berbagi satu IP publik. Inilah alasan satu koneksi rumah bisa dipakai banyak perangkat sekaligus.",
+      "<b>VLAN</b> (Virtual LAN) membagi satu switch fisik menjadi beberapa jaringan logis yang terpisah. Teknologinya memakai tag IEEE 802.1Q dengan ID 1 sampai 4094. <b>VPN</b> membuat terowongan terenkripsi di atas jaringan publik supaya data aman dari penyadapan."
+    ],
+    poin: [
+      "DMZ adalah zona khusus untuk server publik yang dipisahkan dari jaringan internal.",
+      "IPv6 memakai alamat 128-bit untuk mengatasi kehabisan alamat IPv4.",
+      "Kombinasi firewall, VLAN, dan VPN adalah dasar keamanan jaringan modern."
+    ]
+  }
 ];
 
-// --- Data Kuis / Uji Kompetensi ---
-const quizData = [
-    {
-        question: "Model OSI terdiri dari berapa lapisan (layer) utama?",
-        options: ["5 Lapisan", "6 Lapisan", "7 Lapisan", "4 Lapisan"],
-        answer: 2
-    },
-    {
-        question: "Perangkat jaringan yang berfungsi untuk menghubungkan beberapa komputer dalam satu jaringan lokal (LAN) dan bekerja pada layer 2 disebut...",
-        options: ["Router", "Switch", "Hub Repeater", "Modem ADSL"],
-        answer: 1
-    },
-    {
-        question: "Perintah pada command prompt atau terminal yang digunakan untuk menguji koneksi jaringan adalah...",
-        options: ["ipconfig", "ping", "tracert", "netstat"],
-        answer: 1
-    },
-    {
-        question: "Layanan pada server yang bertugas menerjemahkan alamat IP menjadi nama domain (URL) adalah...",
-        options: ["DHCP Server", "Web Server", "DNS Server", "FTP Server"],
-        answer: 2
-    }
-];
+// ===== 3. RENDER MODUL =====
+function renderModul(level = "all") {
+  const list = level === "all" ? MODULES : MODULES.filter(m => m.level === level);
 
-// State Aplikasi
-let currentTab = 'dashboard';
-let completedModules = JSON.parse(localStorage.getItem('tkj_completed') || '[]');
-let currentQuizIndex = 0;
-let userScore = 0;
-let quizAnswered = false;
-
-// Inisialisasi Supabase Client jika URL & Key sudah diisi
-let supabaseClient = null;
-if (supabaseUrl && supabaseKey && supabaseUrl !== 'MASUKKAN_PROJECT_URL_DISINI' && window.supabase) {
-    supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+  document.getElementById("modul").innerHTML = list.map(m => `
+    <article class="card">
+      <span class="badge badge-${m.level.toLowerCase()}">${m.level}</span>
+      <h3>${m.judul}</h3>
+      <p class="ringkas">${m.ringkas}</p>
+      <div class="ilustrasi">${m.ilustrasi}</div>
+      <details>
+        <summary>Baca materi lengkap</summary>
+        ${m.materi.map(p => `<p>${p}</p>`).join("")}
+        <h4>Poin penting</h4>
+        <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
+      </details>
+    </article>
+  `).join("");
 }
 
-// Inisialisasi saat halaman dimuat
-document.addEventListener('DOMContentLoaded', () => {
-    // Cek Dark Mode preference
-    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-        document.getElementById('theme-icon').className = 'fa-solid fa-sun';
-    }
-
-    renderDashboard();
-    renderModulesList();
-    renderQuiz();
+// ===== 4. FILTER TAB =====
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderModul(btn.dataset.level);
+  });
 });
 
-// Tab Switcher
-function switchTab(tabId, moduleId = null) {
-    currentTab = tabId;
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-    document.querySelectorAll('.nav-btn').forEach(el => {
-        el.classList.remove('text-indigo-600', 'dark:text-indigo-400', 'font-bold');
-        el.classList.add('text-slate-600', 'dark:text-slate-300');
-    });
+// ===== 5. LOGO =====
+const logo = document.getElementById("logo");
+logo.src = LOGO_URL;
+logo.onerror = () => { logo.style.display = "none"; };
 
-    if (tabId === 'modules' && moduleId) {
-        showModuleDetail(moduleId);
-        return;
-    }
+// ===== 6. KOTAK SARAN (SUPABASE) =====
+const form = document.getElementById("form-saran");
+const status = document.getElementById("status");
 
-    const targetEl = document.getElementById(`tab-${tabId}`);
-    if (targetEl) targetEl.classList.remove('hidden');
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    const navEl = document.getElementById(`nav-${tabId}`);
-    if (navEl) {
-        navEl.classList.add('text-indigo-600', 'dark:text-indigo-400', 'font-bold');
-        navEl.classList.remove('text-slate-600', 'dark:text-slate-300');
-    }
+  // Honeypot: kalau terisi, berarti bot. Diabaikan diam-diam.
+  if (document.getElementById("website").value) return;
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+  const nama = document.getElementById("nama").value.trim();
+  const pesan = document.getElementById("pesan").value.trim();
 
-// Render Dashboard
-function renderDashboard() {
-    const total = modulesData.length;
-    const completedCount = completedModules.length;
-    const progressPercent = Math.round((completedCount / total) * 100);
+  if (pesan.length < 5) {
+    status.textContent = "Saran minimal 5 karakter ya.";
+    status.className = "error";
+    return;
+  }
 
-    document.getElementById('stat-total-modules').innerText = total;
-    document.getElementById('stat-completed').innerText = completedCount;
-    document.getElementById('stat-progress').innerText = `${progressPercent}%`;
+  const btn = form.querySelector("button");
+  btn.disabled = true;
+  btn.textContent = "Mengirim...";
 
-    const grid = document.getElementById('dashboard-modules-grid');
-    grid.innerHTML = modulesData.slice(0, 4).map(mod => {
-        const isDone = completedModules.includes(mod.id);
-        return `
-            <div onclick="switchTab('modules', '${mod.id}')" class="bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition cursor-pointer flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex justify-between items-start">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
-                            <i class="fa-solid ${mod.icon}"></i>
-                        </div>
-                        ${isDone ? '<span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-semibold rounded-full">Selesai</span>' : ''}
-                    </div>
-                    <h3 class="font-bold text-base leading-snug">${mod.title}</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${mod.summary}</p>
-                </div>
-                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Pelajari Modul →</span>
-            </div>
-        `;
-    }).join('');
-}
+  const { error } = await sb.from("saran").insert({
+    nama: nama || null,
+    pesan: pesan
+  });
 
-// Render Modules List
-function renderModulesList() {
-    const grid = document.getElementById('modules-list-grid');
-    const query = document.getElementById('search-module').value.toLowerCase();
-    
-    const filtered = modulesData.filter(m => m.title.toLowerCase().includes(query) || m.category.toLowerCase().includes(query));
+  btn.disabled = false;
+  btn.textContent = "Kirim Saran";
 
-    grid.innerHTML = filtered.map(mod => {
-        const isDone = completedModules.includes(mod.id);
-        return `
-            <div onclick="switchTab('modules', '${mod.id}')" class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition cursor-pointer flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-full">${mod.category}</span>
-                        ${isDone ? '<span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 text-xs font-semibold rounded-full"><i class="fa-solid fa-check mr-1"></i>Selesai</span>' : ''}
-                    </div>
-                    <h3 class="font-bold text-lg">${mod.title}</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">${mod.summary}</p>
-                </div>
-                <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-700 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
-                    <span>Baca Materi</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
+  if (error) {
+    status.textContent = "Gagal mengirim: " + error.message;
+    status.className = "error";
+  } else {
+    status.textContent = "Terima kasih! Saranmu sudah terkirim 💛";
+    status.className = "success";
+    form.reset();
+  }
+});
 
-function filterModules() {
-    renderModulesList();
-}
-
-// Show Module Detail
-function showModuleDetail(moduleId) {
-    const mod = modulesData.find(m => m.id === moduleId);
-    if (!mod) return;
-
-    currentTab = 'module-detail';
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-    document.getElementById('tab-module-detail').classList.remove('hidden');
-
-    const isDone = completedModules.includes(mod.id);
-    const container = document.getElementById('module-detail-container');
-    
-    container.innerHTML = `
-        <div class="space-y-4">
-            <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-semibold rounded-full">${mod.category}</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold">${mod.title}</h1>
-            <p class="text-slate-600 dark:text-slate-300 text-base">${mod.summary}</p>
-        </div>
-
-        <!-- Ilustrasi / Diagram Modul -->
-        <div class="py-2">
-            ${mod.illustration}
-        </div>
-
-        <!-- Isi Materi -->
-        <div class="prose dark:prose-invert max-w-none space-y-4 text-slate-700 dark:text-slate-300">
-            ${mod.content}
-        </div>
-
-        <!-- Tombol Tandai Selesai -->
-        <div class="pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4">
-            <button onclick="toggleModuleComplete('${mod.id}')" class="px-6 py-3 rounded-xl font-semibold text-sm transition ${isDone ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}">
-                <i class="fa-solid ${isDone ? 'fa-check-circle' : 'fa-circle'} mr-2"></i>
-                ${isDone ? 'Modul Selesai (Klik untuk Batal)' : 'Tandai Modul Selesai'}
-            </button>
-            <button onclick="switchTab('modules')" class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">Kembali ke Daftar</button>
-        </div>
-    `;
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// Toggle Complete Module
-function toggleModuleComplete(moduleId) {
-    if (completedModules.includes(moduleId)) {
-        completedModules = completedModules.filter(id => id !== moduleId);
-    } else {
-        completedModules.push(moduleId);
-    }
-    localStorage.setItem('tkj_completed', JSON.stringify(completedModules));
-    renderDashboard();
-    showModuleDetail(moduleId);
-}
-
-// Render Quiz
-function renderQuiz() {
-    const body = document.getElementById('quiz-body');
-    if (currentQuizIndex >= quizData.length) {
-        body.innerHTML = `
-            <div class="text-center space-y-4 py-8">
-                <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-                <h3 class="text-xl font-bold">Kuis Selesai!</h3>
-                <p class="text-slate-500 dark:text-slate-400 text-sm">Skor akhir kamu: <span class="font-bold text-indigo-600 dark:text-indigo-400">${userScore}</span> dari ${quizData.length * 25} poin.</p>
-                <button onclick="resetQuiz()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm transition">Ulangi Kuis</button>
-            </div>
-        `;
-        return;
-    }
-
-    const q = quizData[currentQuizIndex];
-    body.innerHTML = `
-        <div class="space-y-6">
-            <div class="flex justify-between items-center text-xs font-semibold text-slate-400">
-                <span>Pertanyaan ${currentQuizIndex + 1} dari ${quizData.length}</span>
-                <span>Skor: ${userScore}</span>
-            </div>
-            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">${q.question}</h3>
-            <div class="space-y-3" id="quiz-options">
-                ${q.options.map((opt, idx) => `
-                    <button onclick="selectQuizAnswer(${idx})" class="w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition text-sm font-medium quiz-option-btn" data-index="${idx}">
-                        ${opt}
-                    </button>
-                `).join('')}
-            </div>
-            <div id="quiz-action" class="pt-4 flex justify-end">
-                <button onclick="nextQuizQuestion()" id="next-quiz-btn" class="px-6 py-2 bg-indigo-600 text-white font-semibold rounded-xl text-sm hidden">Selanjutnya →</button>
-            </div>
-        </div>
-    `;
-    quizAnswered = false;
-}
-
-function selectQuizAnswer(selectedIndex) {
-    if (quizAnswered) return;
-    quizAnswered = true;
-
-    const q = quizData[currentQuizIndex];
-    const buttons = document.querySelectorAll('.quiz-option-btn');
-
-    buttons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === q.answer) {
-            btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
-        } else if (idx === selectedIndex) {
-            btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
-        }
-    });
-
-    if (selectedIndex === q.answer) {
-        userScore += 25;
-    }
-
-    document.getElementById('next-quiz-btn').classList.remove('hidden');
-}
-
-function nextQuizQuestion() {
-    currentQuizIndex++;
-    renderQuiz();
-}
-
-function resetQuiz() {
-    currentQuizIndex = 0;
-    userScore = 0;
-    renderQuiz();
-}
-
-// Theme Toggle
-function toggleTheme() {
-    if (document.documentElement.classList.contains('dark')) {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-        document.getElementById('theme-icon').className = 'fa-solid fa-moon';
-    } else {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-        document.getElementById('theme-icon').className = 'fa-solid fa-sun';
-    }
-}
-
-// Modal Config Supabase & Auth
-function openConfigModal() {
-    document.getElementById('supabase-url-input').value = supabaseUrl !== 'MASUKKAN_PROJECT_URL_DISINI' ? supabaseUrl : '';
-    document.getElementById('supabase-key-input').value = supabaseKey !== 'MASUKKAN_ANON_KEY_DISINI' ? supabaseKey : '';
-    document.getElementById('config-modal').classList.remove('hidden');
-}
-function closeConfigModal() {
-    document.getElementById('config-modal').classList.add('hidden');
-}
-function saveSupabaseConfig() {
-    supabaseUrl = document.getElementById('supabase-url-input').value.trim();
-    supabaseKey = document.getElementById('supabase-key-input').value.trim();
-
-    if (supabaseUrl && supabaseKey && window.supabase) {
-        supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-        alert('Konfigurasi Supabase berhasil disimpan!');
-    }
-    closeConfigModal();
-}
-
-let isSignUpMode = false;
-function openAuthModal() {
-    document.getElementById('auth-modal').classList.remove('hidden');
-}
-function closeAuthModal() {
-    document.getElementById('auth-modal').classList.add('hidden');
-}
-function toggleAuthMode() {
-    isSignUpMode = !isSignUpMode;
-    document.getElementById('auth-title').innerText = isSignUpMode ? 'Daftar Akun EduTKJ' : 'Masuk ke EduTKJ';
-    document.getElementById('auth-submit-btn').innerText = isSignUpMode ? 'Daftar' : 'Masuk';
-    document.getElementById('auth-switch-btn').innerText = isSignUpMode ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar';
-}
-async function handleAuthSubmit() {
-    if (!supabaseClient) {
-        alert('Mohon atur konfigurasi Supabase URL & Anon Key terlebih dahulu.');
-        return;
-    }
-    const email = document.getElementById('auth-email').value;
-    const password = document.getElementById('auth-password').value;
-
-    if (isSignUpMode) {
-        const { data, error } = await supabaseClient.auth.signUp({ email, password });
-        if (error) alert(error.message);
-        else {
-            alert('Pendaftaran berhasil! Silakan cek email Anda untuk verifikasi.');
-            closeAuthModal();
-        }
-    } else {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) alert(error.message);
-        else {
-            alert('Berhasil masuk!');
-            closeAuthModal();
-            document.getElementById('auth-container').innerHTML = `<span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">${email}</span>`;
-        }
-    }
-}
+// ===== 7. INIT =====
+document.getElementById("tahun").textContent = new Date().getFullYear();
+renderModul();
